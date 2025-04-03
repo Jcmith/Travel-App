@@ -10,4 +10,5 @@
 
 
     <color name ="splash_colour">#2D0A5C</color>
+    <color name ="background">#9647FF</color>
 </resources>
