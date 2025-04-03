@@ -2,17 +2,17 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/navigation_calendar"
+        android:id="@+id/calendarFragment"
         android:icon="@drawable/baseline_calendar_month_24"
         android:title="@string/title_calendar" />
 
     <item
-        android:id="@+id/navigation_home"
+        android:id="@+id/homeFragment"
         android:icon="@drawable/baseline_public_24"
         android:title="@string/title_home" />
 
     <item
-        android:id="@+id/navigation_wardrobe"
+        android:id="@+id/wardrobeFragment"
         android:icon="@drawable/baseline_luggage_24"
         android:title="@string/title_wardrobe" />
 
