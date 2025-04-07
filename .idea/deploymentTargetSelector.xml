@@ -4,10 +4,10 @@
     <selectionStates>
       <SelectionState runConfigName="Travel App">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2025-04-02T18:17:21.489252200Z">
+        <DropdownSelection timestamp="2025-04-06T21:00:13.485956600Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\mojs1\.android\avd\Medium_Phone.avd" />
+              <DeviceId pluginId="PhysicalDevice" identifier="serial=ZY22L49ZB3" />
             </handle>
           </Target>
         </DropdownSelection>

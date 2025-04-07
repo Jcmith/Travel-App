@@ -4,39 +4,145 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.NavController
+import androidx.navigation.Navigation
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.travelapp.databinding.FragmentWardrobeBinding
+import com.example.travelapp.ui.utils.FirebaseUtils
+import com.example.travelapp.ui.utils.WardrobeAdaptor
+import com.example.travelapp.ui.utils.WardrobeData
+import com.google.android.material.textfield.TextInputEditText
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.ValueEventListener
 
-class WardrobeFragment : Fragment() {
+class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickListener,
+    WardrobeAdaptor.WardrobeAdaptorInteraction {
 
-    private var _binding: FragmentWardrobeBinding? = null
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
-    private val binding get() = _binding!!
+    private lateinit var auth: FirebaseAuth
+    private lateinit var databaseReference: DatabaseReference
+    private lateinit var navController: NavController
+    private lateinit var binding: FragmentWardrobeBinding
+    private var popUpFragment: CreateWardrobeFragment? = null
+    private lateinit var adaptor: WardrobeAdaptor
+    private lateinit var mList: MutableList<WardrobeData>
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
+        inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val wardrobeViewModel =
-            ViewModelProvider(this).get(WardrobeViewModel::class.java)
+        // Inflate the layout for this fragment
+        binding = FragmentWardrobeBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
-        _binding = FragmentWardrobeBinding.inflate(inflater, container, false)
-        val root: View = binding.root
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
-        val textView: TextView = binding.textWardrobe
-        wardrobeViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
+        init(view)
+        getDataFromFirebase()
+        registerEvents()
+    }
+
+    private fun registerEvents() {
+        binding.createWardrobe.setOnClickListener {
+            if (popUpFragment != null)
+                childFragmentManager.beginTransaction().remove(popUpFragment!!).commit()
+            popUpFragment = CreateWardrobeFragment()
+            popUpFragment!!.setListener(this)
+            popUpFragment!!.show(childFragmentManager, "CreateWardrobeFragment")
         }
-        return root
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+
+    private fun init(view: View) {
+        navController = Navigation.findNavController(view)
+        auth = FirebaseAuth.getInstance()
+        databaseReference = FirebaseUtils.getWardrobeReference()
+
+        binding.wardrobeRecyclerView.setHasFixedSize(true)
+        binding.wardrobeRecyclerView.layoutManager = LinearLayoutManager(context)
+        mList = mutableListOf()
+        adaptor = WardrobeAdaptor(mList)
+        adaptor.setListener(this)
+        binding.wardrobeRecyclerView.adapter = adaptor
+
     }
+
+    private fun getDataFromFirebase() {
+        databaseReference.addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                mList.clear()
+                for (taskSnapshot in snapshot.children) {
+                    val wardrobeData = taskSnapshot.key?.let {
+                        WardrobeData(it, taskSnapshot.value.toString())
+                    }
+
+                    if (wardrobeData != null) {
+                        mList.add(wardrobeData)
+                    }
+                }
+                adaptor.notifyDataSetChanged()
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                Toast.makeText(context, error.message, Toast.LENGTH_SHORT).show()
+            }
+
+        })
+    }
+
+    override fun onSaveWardrobe(wardrobe: String, wardrobeIn: TextInputEditText) {
+
+        databaseReference.push().setValue(wardrobe).addOnCompleteListener {
+            if (it.isSuccessful) {
+                Toast.makeText(context, "Wardrobe Saved Successfully.", Toast.LENGTH_SHORT).show()
+                wardrobeIn.text = null
+            } else {
+                Toast.makeText(context, it.exception?.message, Toast.LENGTH_SHORT).show()
+            }
+
+            popUpFragment!!.dismiss()
+        }
+    }
+
+    override fun onDeleteWardrobeBtnClicked(wardrobeData: WardrobeData) {
+        databaseReference.child(wardrobeData.wardrobeId).removeValue().addOnCompleteListener {
+            if (it.isSuccessful) {
+                Toast.makeText(context, "Successfully Deleted Wardrobe.", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, it.exception?.message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun onEditWardrobeBtnClicked(wardrobeData: WardrobeData) {
+        if (popUpFragment != null)
+            childFragmentManager.beginTransaction().remove(popUpFragment!!).commit()
+
+        popUpFragment = CreateWardrobeFragment.newInstance(wardrobeData.wardrobeId, wardrobeData.wardrobe)
+        popUpFragment!!.setListener(this)
+        popUpFragment!!.show(childFragmentManager, CreateWardrobeFragment.TAG)
+    }
+
+    override fun onUpdateWardrobe(wardrobeData: WardrobeData, wardrobeIn: TextInputEditText) {
+        val map = HashMap<String, Any>()
+        map[wardrobeData.wardrobeId] = wardrobeData.wardrobe
+        databaseReference.updateChildren(map).addOnCompleteListener {
+            if (it.isSuccessful) {
+                Toast.makeText(context, "Successfully Updated Wardrobe.", Toast.LENGTH_SHORT).show()
+
+            } else {
+                Toast.makeText(context, it.exception?.message, Toast.LENGTH_SHORT).show()
+            }
+
+            wardrobeIn.text = null
+            popUpFragment!!.dismiss()
+        }
+    }
+
 }

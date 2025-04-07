@@ -8,7 +8,10 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-
+    <color name="font1">#FF000000</color>
+    <color name="font2">#FFFFFFFF</color>
+    <color name="font3">#444444</color>
     <color name ="splash_colour">#2D0A5C</color>
+    <color name ="secondary">#444444</color>
     <color name ="background">#9647FF</color>
 </resources>

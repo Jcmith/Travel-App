@@ -9,15 +9,14 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/sign_up"
-        android:textSize="28sp"
-        android:textStyle="bold"
         android:layout_marginTop="24dp"
         android:layout_marginEnd="24dp"
+        android:text="@string/sign_up"
         android:textColor="@color/black"
+        android:textSize="28sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
-
+        app:layout_constraintTop_toTopOf="parent" />
 
 
     <com.google.android.material.card.MaterialCardView
@@ -44,24 +43,20 @@
             app:boxStrokeWidthFocused="0dp"
             app:hintEnabled="false">
 
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/emailIn"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/background"
+                android:hint="@string/type_your_email"
+                android:inputType="textEmailAddress"
+                android:paddingStart="12dp"
+                android:paddingTop="15dp"
+                android:paddingEnd="12dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/emailIn"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/background"
-            android:hint="@string/type_your_email"
-            android:inputType="textEmailAddress"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="15dp">
-
-        </com.google.android.material.textfield.TextInputEditText>
-
     </com.google.android.material.card.MaterialCardView>
-
-
 
 
     <com.google.android.material.card.MaterialCardView
@@ -69,6 +64,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="80dp"
         app:cardCornerRadius="8dp"
         app:cardElevation="8dp"
         app:cardUseCompatPadding="true"
@@ -76,7 +72,6 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/card1"
-        android:layout_marginTop="80dp"
         app:layout_constraintVertical_bias="0.5">
 
         <com.google.android.material.textfield.TextInputLayout
@@ -85,22 +80,21 @@
             android:background="@color/background"
             app:boxStrokeWidth="0dp"
             app:boxStrokeWidthFocused="0dp"
-            app:passwordToggleEnabled="true"
-            app:hintEnabled="false">
+            app:hintEnabled="false"
+            app:passwordToggleEnabled="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/passIn"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/background"
+                android:hint="@string/type_your_password"
+                android:inputType="textPassword"
+                android:paddingStart="12dp"
+                android:paddingTop="15dp"
+                android:paddingEnd="12dp" />
 
         </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/passIn"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:hint="@string/type_your_password"
-            android:inputType="textPassword"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="15dp">
-
-        </com.google.android.material.textfield.TextInputEditText>
 
     </com.google.android.material.card.MaterialCardView>
 
@@ -109,6 +103,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="80dp"
         app:cardCornerRadius="8dp"
         app:cardElevation="8dp"
         app:cardUseCompatPadding="true"
@@ -116,7 +111,6 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/card2"
-        android:layout_marginTop="80dp"
         app:layout_constraintVertical_bias="0.5">
 
         <com.google.android.material.textfield.TextInputLayout
@@ -125,22 +119,21 @@
             android:background="@color/background"
             app:boxStrokeWidth="0dp"
             app:boxStrokeWidthFocused="0dp"
-            app:passwordToggleEnabled="true"
-            app:hintEnabled="false">
+            app:hintEnabled="false"
+            app:passwordToggleEnabled="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/rePassIn"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/background"
+                android:hint="@string/retype_your_password"
+                android:inputType="textPassword"
+                android:paddingStart="12dp"
+                android:paddingTop="15dp"
+                android:paddingEnd="12dp" />
 
         </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/rePassIn"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:hint="@string/retype_your_password"
-            android:inputType="textPassword"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="15dp">
-
-        </com.google.android.material.textfield.TextInputEditText>
 
     </com.google.android.material.card.MaterialCardView>
 
@@ -148,11 +141,11 @@
         android:id="@+id/enterBtn"
         android:layout_width="55dp"
         android:layout_height="55dp"
-        android:src="@drawable/baseline_arrow_forward_24"
         android:layout_marginEnd="16dp"
-        app:layout_goneMarginTop="12dp"
+        android:src="@drawable/baseline_arrow_forward_24"
         app:layout_constraintEnd_toEndOf="@id/card3"
-        app:layout_constraintTop_toBottomOf="@id/card3"/>
+        app:layout_constraintTop_toBottomOf="@id/card3"
+        app:layout_goneMarginTop="12dp" />
 
     <TextView
         android:id="@+id/signInTextView"
@@ -160,9 +153,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
-        android:textSize="16sp"
-        android:textColor="@color/black"
         android:text="@string/already_registered"
+        android:textColor="@color/black"
+        android:textSize="16sp"
         app:layout_constraintStart_toStartOf="@+id/card3"
         app:layout_constraintTop_toBottomOf="@+id/card3">
 
@@ -173,11 +166,24 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
-        android:textSize="16sp"
-        android:textColor="@color/black"
         android:text="@string/sign_in"
+        android:textColor="@color/black"
+        android:textSize="16sp"
         app:layout_constraintStart_toEndOf="@+id/signInTextView"
         app:layout_constraintTop_toTopOf="@+id/signInTextView" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="@color/black"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/authTextView" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

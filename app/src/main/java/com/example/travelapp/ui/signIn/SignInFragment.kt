@@ -58,6 +58,7 @@ override fun onCreateView(
 
             if (email.isNotEmpty() && pass.isNotEmpty()) {
 
+                    binding.progressBar.visibility = View.VISIBLE
                     auth.signInWithEmailAndPassword(email, pass).addOnCompleteListener(
                         OnCompleteListener {
                             if (it.isSuccessful) {
@@ -72,9 +73,13 @@ override fun onCreateView(
                                 Toast.makeText(context, it.exception?.message, Toast.LENGTH_SHORT)
                                     .show()
                             }
+                            binding.progressBar.visibility = View.GONE
                         })
 
 
+            } else {
+                Toast.makeText(context, "Empty fields not allowed.", Toast.LENGTH_SHORT)
+                    .show()
             }
 
         }
