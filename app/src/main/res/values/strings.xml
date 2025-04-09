@@ -13,10 +13,13 @@
     <string name="not_registered">Not Registered Yet?</string>
     <string name="sign_in">Sign In</string>
     <string name="wardrobe">Wardrobe</string>
-    <string name="journeys">Journeys</string>
-    <string name="new_journey">New Journeys</string>
+    <string name="items">Items</string>
+    <string name="my_journeys">My Journeys</string>
+    <string name="new_journey">New Journey</string>
     <string name="my_visas">My visas</string>
     <string name="create_wardrobe">Create Wardrobe</string>
     <string name="add_item">Add Item</string>
     <string name="type_wardrobe_name">Enter a name for your wardrobe…</string>
+    <string name="type_item">Enter item…</string>
+    <string name="type_title">Enter title…</string>
 </resources>

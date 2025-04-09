@@ -3,7 +3,7 @@ package com.example.travelapp.ui.utils
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.travelapp.databinding.WardrobeDataHolderBinding
+import com.example.travelapp.databinding.FragmentWardrobeDataHolderBinding
 
 class WardrobeAdaptor(private val list: MutableList<WardrobeData>) :
     RecyclerView.Adapter<WardrobeAdaptor.WardrobeViewHolder>() {
@@ -13,10 +13,10 @@ class WardrobeAdaptor(private val list: MutableList<WardrobeData>) :
         this.listener = listener
     }
 
-    inner class WardrobeViewHolder(val binding: WardrobeDataHolderBinding) : RecyclerView.ViewHolder(binding.root)
+    inner class WardrobeViewHolder(val binding: FragmentWardrobeDataHolderBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WardrobeViewHolder {
-        val binding = WardrobeDataHolderBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = FragmentWardrobeDataHolderBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return WardrobeViewHolder(binding)
     }
 
@@ -32,6 +32,9 @@ class WardrobeAdaptor(private val list: MutableList<WardrobeData>) :
                 binding.editWardrobe.setOnClickListener {
                     listener?.onEditWardrobeBtnClicked(this)
                 }
+                holder.binding.root.setOnClickListener {
+                    listener?.onWardrobeClicked(list[position])
+                }
             }
         }
 
@@ -44,7 +47,9 @@ class WardrobeAdaptor(private val list: MutableList<WardrobeData>) :
     }
 
     interface WardrobeAdaptorInteraction {
+
         fun onDeleteWardrobeBtnClicked(wardrobeData: WardrobeData)
         fun onEditWardrobeBtnClicked(wardrobeData: WardrobeData)
+        fun onWardrobeClicked(wardrobeData: WardrobeData)
     }
 }

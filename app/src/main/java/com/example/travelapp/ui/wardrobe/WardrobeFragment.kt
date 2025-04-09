@@ -19,6 +19,8 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ValueEventListener
+import androidx.navigation.findNavController
+import com.example.travelapp.R
 
 class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickListener,
     WardrobeAdaptor.WardrobeAdaptorInteraction {
@@ -60,7 +62,7 @@ class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickLi
 
 
     private fun init(view: View) {
-        navController = Navigation.findNavController(view)
+        navController = view.findNavController()
         auth = FirebaseAuth.getInstance()
         databaseReference = FirebaseUtils.getWardrobeReference()
 
@@ -74,6 +76,8 @@ class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickLi
     }
 
     private fun getDataFromFirebase() {
+        binding.progressBar.visibility = View.VISIBLE
+
         databaseReference.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 mList.clear()
@@ -87,6 +91,8 @@ class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickLi
                     }
                 }
                 adaptor.notifyDataSetChanged()
+
+                binding.progressBar.visibility = View.GONE
             }
 
             override fun onCancelled(error: DatabaseError) {
@@ -145,4 +151,12 @@ class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickLi
         }
     }
 
+    override fun onWardrobeClicked(wardrobeData: WardrobeData) {
+        val action = WardrobeFragmentDirections.actionWardrobeFragmentToItemFragment(wardrobeData.wardrobeId, wardrobeData.wardrobe)
+        navController.navigate(action)
+    }
+
+
+
 }
+
