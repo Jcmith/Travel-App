@@ -97,7 +97,17 @@
             android:text="New Journey"/>
         <action
             android:id="@+id/action_journeysFragment_to_editJourneyFragment"
-            app:destination="@id/editJourneyFragment" />
+            app:destination="@id/editJourneyFragment">
+        <argument
+            android:name="journeyId"
+            app:argType="string" />
+        </action>
+        <action
+            android:id="@+id/action_journeysFragment_to_journeyDetailFragment"
+            app:destination="@id/journeyDetailFragment" />
+        <action
+            android:id="@+id/action_journeysFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/newJourneyFragment"
@@ -115,7 +125,21 @@
         tools:layout="@layout/fragment_edit_journey" >
         <action
             android:id="@+id/action_editJourneyFragment_to_journeysFragment"
+            app:destination="@id/journeysFragment"/>
+        <argument
+            android:name="journeyId"
+            app:argType="string"/>
+    </fragment>
+    <fragment
+        android:id="@+id/journeyDetailFragment"
+        android:name="com.example.travelapp.ui.home.JourneyDetailFragment"
+        android:label="JourneyDetailFragment" >
+        <action
+            android:id="@+id/action_journeyDetailFragment_to_journeysFragment"
             app:destination="@id/journeysFragment" />
+        <argument
+            android:name="journeyId"
+            app:argType="string" />
     </fragment>
 
 

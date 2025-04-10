@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Journey Title -->
+        <TextView
+            android:id="@+id/detailTitleTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Journey Title"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Departure Location -->
+        <TextView
+            android:id="@+id/detailDepartureTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Departure Location"
+            app:layout_constraintTop_toBottomOf="@id/detailTitleTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Destination -->
+        <TextView
+            android:id="@+id/detailDestinationTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Destination"
+            app:layout_constraintTop_toBottomOf="@id/detailDepartureTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Departure Date -->
+        <TextView
+            android:id="@+id/detailDepartureDateTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Departure Date"
+            app:layout_constraintTop_toBottomOf="@id/detailDestinationTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Return Date -->
+        <TextView
+            android:id="@+id/detailReturnDateTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Return Date"
+            app:layout_constraintTop_toBottomOf="@id/detailDepartureDateTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Notes -->
+        <TextView
+            android:id="@+id/detailNotesTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Notes"
+            app:layout_constraintTop_toBottomOf="@id/detailReturnDateTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Ticket Files RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/detailTicketsRecyclerView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/detailNotesTextView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Photo Files RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/detailPhotosRecyclerView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/detailTicketsRecyclerView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Back Button -->
+        <Button
+            android:id="@+id/detailBackBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Back"
+            app:layout_constraintTop_toBottomOf="@id/detailPhotosRecyclerView"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="16dp"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -30,6 +30,9 @@ object FirebaseUtils {
     fun getJourneyReference(): DatabaseReference {
         return database.reference.child("journey")
     }
+    fun getJourneyIdReference(): DatabaseReference {
+        return database.reference.child("journey")
+    }
 
     fun getJourneyTicketsReference(journeyId: String): DatabaseReference {
         return database.reference.child("journeyTickets").child(journeyId)
@@ -46,5 +49,6 @@ object FirebaseUtils {
     fun getJourneyPhotoStorageReference(journeyId: String, fileName: String): StorageReference {
         return storage.reference.child("journeyPhotos").child(journeyId).child(fileName)
     }
+
 }
 

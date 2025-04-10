@@ -125,72 +125,79 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Section 3: Upload Tickets and Photos -->
+
+    <!-- Bottom Btn: Create Journey -->
+    <LinearLayout
+        android:id="@+id/uploadSection"
+        android:layout_width="0dp"
+        android:layout_height="220dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@+id/updateJourneyBtn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/notesLayout">
+
+        <!-- Left side: Upload Tickets -->
         <LinearLayout
-            android:id="@+id/uploadSection"
+            android:id="@+id/ticketsUploadSection"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:baselineAligned="false"
-            android:orientation="horizontal"
-            android:layout_marginTop="16dp"
-            app:layout_constraintTop_toBottomOf="@id/notesLayout"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="8dp">
 
-            <!-- Left side: Upload Tickets -->
-            <LinearLayout
-                android:id="@+id/ticketsUploadSection"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/ticketsLabel"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:padding="8dp">
-                <TextView
-                    android:id="@+id/ticketsLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Upload Tickets" />
-                <Button
-                    android:id="@+id/uploadTicketsBtn"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Select Ticket" />
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/ticketsRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="40dp"
-                    android:scrollbars="vertical"/>
-            </LinearLayout>
+                android:text="Upload Tickets" />
 
-            <!-- Right side: Upload Photos -->
-            <LinearLayout
-                android:id="@+id/photosUploadSection"
-                android:layout_width="0dp"
+            <Button
+                android:id="@+id/uploadTicketsBtn"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:padding="8dp">
-                <TextView
-                    android:id="@+id/photosLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Upload Photos" />
-                <Button
-                    android:id="@+id/uploadPhotosBtn"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Select Photos" />
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/photosRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="40dp"
-                    android:scrollbars="vertical" />
-            </LinearLayout>
+                android:text="Select Ticket" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/ticketsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="vertical" />
         </LinearLayout>
 
-        <!-- Bottom Btn: Create Journey -->
-        <Button
+        <!-- Right side: Upload Photos -->
+        <LinearLayout
+            android:id="@+id/photosUploadSection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/photosLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Upload Photos" />
+
+            <Button
+                android:id="@+id/uploadPhotosBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Photos" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/photosRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="true"
+                android:scrollbars="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button
             android:id="@+id/updateJourneyBtn"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
