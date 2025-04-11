@@ -26,10 +26,10 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Retrieve the NavController from the view
+
         navController = view.findNavController()
 
-        // Set up click listener for the journeys button so it navigates to the JourneysFragment
+
         binding.myJourneysBtn.setOnClickListener {
             val action = HomeFragmentDirections.actionHomeFragmentToJourneys()
             navController.navigate(action)

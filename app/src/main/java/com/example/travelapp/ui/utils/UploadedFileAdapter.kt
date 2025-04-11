@@ -17,7 +17,7 @@ class UploadedFileAdapter(
     inner class ViewHolder(val binding: UploadedFileBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(file: UploadedFileData) {
-            // Use fileName if downloadUrl is empty.
+
             val displayText = if (file.downloadUrl.isNotEmpty()) {
                 extractFileName(file.downloadUrl)
             } else {

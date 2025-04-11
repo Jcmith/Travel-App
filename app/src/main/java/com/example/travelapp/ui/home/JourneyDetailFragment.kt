@@ -24,7 +24,7 @@ class JourneyDetailFragment : Fragment() {
     private lateinit var binding: FragmentJourneyDetailBinding
     private lateinit var journeyId: String
 
-    // Lists for images.
+
     private val ticketImages = mutableListOf<UploadedFileData>()
     private lateinit var ticketImageAdapter: DisplayImageAdapter
     private lateinit var journeyKey: String
@@ -39,11 +39,11 @@ class JourneyDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // Retrieve journeyId via Safe Args.
+
         journeyId = JourneyDetailFragmentArgs.fromBundle(requireArguments()).journeyId
         Log.d("JourneyDetail", "Received journeyId: $journeyId")
 
-        // Set layout managers for image RecyclerViews.
+
         binding.detailTicketsRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         ticketImageAdapter = DisplayImageAdapter(ticketImages)
         binding.detailTicketsRecyclerView.adapter = ticketImageAdapter
@@ -53,11 +53,11 @@ class JourneyDetailFragment : Fragment() {
         binding.detailPhotosRecyclerView.adapter = photoImageAdapter
 
 
-        // Retrieve the journeyId from Safe Args.
+
         journeyKey = EditJourneyFragmentArgs.fromBundle(requireArguments()).journeyId
         Log.d("EditJourneyFragment", "Received journeyKey: $journeyKey")
 
-        // Fetch journey data.
+
         val journeyRef = FirebaseUtils.getJourneyReference().child(journeyKey)
         journeyRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -81,7 +81,7 @@ class JourneyDetailFragment : Fragment() {
             }
         })
 
-        // Retrieve ticket file URLs and update ticketImages list.
+
         journeyRef.child("ticketDownloadUrls").addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val retrievedTickets = mutableListOf<UploadedFileData>()
@@ -100,7 +100,7 @@ class JourneyDetailFragment : Fragment() {
             override fun onCancelled(error: DatabaseError) {}
         })
 
-        // Retrieve photo file URLs and update photoImages list.
+
         journeyRef.child("photoDownloadUrls").addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val retrievedPhotos = mutableListOf<UploadedFileData>()
@@ -118,14 +118,14 @@ class JourneyDetailFragment : Fragment() {
             override fun onCancelled(error: DatabaseError) {}
         })
 
-        // Back button: navigate back to the journeys list.
+
         binding.detailBackBtn.setOnClickListener {
             view.findNavController().navigate(R.id.action_journeyDetailFragment_to_journeysFragment)
         }
     }
 }
 
-// Utility function to extract a short file name from a URL.
+
 fun extractFileName(url: String): String {
     return url.substringAfterLast("/").substringBefore("?")
 }

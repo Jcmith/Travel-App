@@ -133,7 +133,9 @@
     <fragment
         android:id="@+id/journeyDetailFragment"
         android:name="com.example.travelapp.ui.home.JourneyDetailFragment"
-        android:label="JourneyDetailFragment" >
+        android:label="JourneyDetailFragment"
+        tools:layout="@layout/fragment_journey_detail">
+
         <action
             android:id="@+id/action_journeyDetailFragment_to_journeysFragment"
             app:destination="@id/journeysFragment" />

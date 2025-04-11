@@ -26,26 +26,24 @@ class EditJourneyFragment : Fragment() {
     private lateinit var binding: FragmentEditJourneyBinding
     private lateinit var journeyKey: String
 
-    // For newly selected files (not yet uploaded)
+
     private val selectedTicketFiles = mutableListOf<Pair<Uri, String>>()
     private val selectedPhotoFiles = mutableListOf<Pair<Uri, String>>()
 
-    // RecyclerView preview lists for files (both already uploaded and new)
+
     private val ticketPreviewList = mutableListOf<UploadedFileData>()
     private lateinit var ticketAdapter: UploadedFileAdapter
 
     private val photoPreviewList = mutableListOf<UploadedFileData>()
     private lateinit var photoAdapter: UploadedFileAdapter
 
-    // File picker launchers for new files.
+
     private val selectTicketLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
             val computedFileName = "${System.currentTimeMillis()}_${it.lastPathSegment ?: "file"}"
-            // Log the computed file name and URI.
+
             Log.d("NewJourneyFragment", "Ticket file selected: $computedFileName, URI: $it")
-            // If you suspect computedFileName is empty, you can temporarily use a test string:
-            // val fileName = "TEST_FILE"
-            // Otherwise, use the computed file name:
+
             val fileName = computedFileName
             selectedTicketFiles.add(it to fileName)
             ticketPreviewList.add(UploadedFileData(fileName = fileName, downloadUrl = ""))
@@ -74,7 +72,7 @@ class EditJourneyFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Set up RecyclerViews
+
         binding.ticketsRecyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext())
         ticketAdapter = UploadedFileAdapter(ticketPreviewList)
         binding.ticketsRecyclerView.adapter = ticketAdapter
@@ -83,10 +81,10 @@ class EditJourneyFragment : Fragment() {
         photoAdapter = UploadedFileAdapter(photoPreviewList)
         binding.photosRecyclerView.adapter = photoAdapter
 
-        // Remove actions for new files and existing files
+
         ticketAdapter.onRemoveClicked = { fileData, position ->
             if (fileData.downloadUrl.isEmpty()) {
-                // New file: remove from preview and selected list.
+
                 ticketPreviewList.removeAt(position)
                 ticketAdapter.notifyItemRemoved(position)
                 val index = selectedTicketFiles.indexOfFirst { it.second == fileData.fileName }
@@ -95,7 +93,7 @@ class EditJourneyFragment : Fragment() {
                 }
                 Toast.makeText(requireContext(), "Ticket removed", Toast.LENGTH_SHORT).show()
             } else {
-                // Existing file: delete from Storage and Database.
+
                 FirebaseStorage.getInstance().getReferenceFromUrl(fileData.downloadUrl).delete()
                     .addOnSuccessListener {
                         FirebaseUtils.getJourneyReference().child(journeyKey)
@@ -148,12 +146,12 @@ class EditJourneyFragment : Fragment() {
             }
         }
 
-        // Back button navigation.
+
         binding.backBtn.setOnClickListener {
             view.findNavController().navigate(R.id.action_editJourneyFragment_to_journeysFragment)
         }
 
-        // File picker button listeners.
+
         binding.uploadTicketsBtn.setOnClickListener {
             selectTicketLauncher.launch("*/*")
         }
@@ -161,11 +159,11 @@ class EditJourneyFragment : Fragment() {
             selectPhotoLauncher.launch("image/*")
         }
 
-        // Retrieve the journeyId from Safe Args.
+
         journeyKey = EditJourneyFragmentArgs.fromBundle(requireArguments()).journeyId
         Log.d("EditJourneyFragment", "Received journeyKey: $journeyKey")
 
-        // Fetch journey data.
+
         val journeyRef = FirebaseUtils.getJourneyReference().child(journeyKey)
         journeyRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -189,7 +187,7 @@ class EditJourneyFragment : Fragment() {
             }
         })
 
-        // Retrieve ticket file URLs.
+
         journeyRef.child("ticketDownloadUrls").addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 ticketPreviewList.clear()
@@ -197,7 +195,7 @@ class EditJourneyFragment : Fragment() {
                     val url = child.getValue(String::class.java)
                     if (!url.isNullOrEmpty()) {
                         val fileName = extractFileName(url)
-                        // Set the push key in the preview item.
+
                         val key = child.key ?: ""
                         ticketPreviewList.add(UploadedFileData(fileName = fileName, downloadUrl = ""))
                     }
@@ -207,7 +205,7 @@ class EditJourneyFragment : Fragment() {
             override fun onCancelled(error: DatabaseError) {}
         })
 
-        // Retrieve photo file URLs.
+
         journeyRef.child("photoDownloadUrls").addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 photoPreviewList.clear()
@@ -224,7 +222,7 @@ class EditJourneyFragment : Fragment() {
             override fun onCancelled(error: DatabaseError) {}
         })
 
-        // Update button: update journey and upload any new files.
+
         binding.updateJourneyBtn.setOnClickListener {
             val newJourneyTitle = binding.journeyTitleEditText.text.toString().trim()
             if (newJourneyTitle.isEmpty()) {
@@ -269,7 +267,7 @@ class EditJourneyFragment : Fragment() {
     }
 
     private fun uploadSelectedFiles(journeyId: String) {
-        // Upload selected ticket files.
+
         selectedTicketFiles.forEach { (uri, fileName) ->
             val storageRef = FirebaseUtils.getJourneyTicketStorageReference(journeyId, fileName)
             storageRef.putFile(uri)
@@ -294,7 +292,7 @@ class EditJourneyFragment : Fragment() {
                     }
                 }
         }
-        // Upload selected photo files.
+
         selectedPhotoFiles.forEach { (uri, fileName) ->
             val storageRef = FirebaseUtils.getJourneyPhotoStorageReference(journeyId, fileName)
             storageRef.putFile(uri)
@@ -320,7 +318,6 @@ class EditJourneyFragment : Fragment() {
         }
     }
 
-    // Utility function to extract the file name from a Firebase download URL.
     private fun extractFileName(url: String): String {
         return url.substringAfterLast("/").substringBefore("?")
     }

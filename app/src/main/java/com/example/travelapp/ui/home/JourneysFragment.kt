@@ -53,7 +53,7 @@ class JourneysFragment : Fragment(), JourneyAdaptor.JourneyAdaptorInteraction {
         journeyAdaptor.setListener(this)
         binding.journeysRecyclerView.adapter = journeyAdaptor
 
-        // Retrieve journeys from Firebase.
+
         FirebaseUtils.getJourneyReference().addValueEventListener(object :
             com.google.firebase.database.ValueEventListener {
             override fun onDataChange(snapshot: com.google.firebase.database.DataSnapshot) {
@@ -70,10 +70,7 @@ class JourneysFragment : Fragment(), JourneyAdaptor.JourneyAdaptorInteraction {
         })
     }
 
-    // Implementation of JourneyAdaptorInteraction:
     override fun onItemClick(journeyData: JourneyData) {
-        // For instance, navigate to the JourneyDetailFragment using Safe Args.
-        // Note: Ensure your navigation graph action takes a journeyId argument.
         val action = JourneysFragmentDirections.actionJourneysFragmentToJourneyDetailFragment(journeyData.journeyId)
         view?.findNavController()?.navigate(action)
     }
@@ -89,7 +86,7 @@ class JourneysFragment : Fragment(), JourneyAdaptor.JourneyAdaptorInteraction {
     }
 
     override fun onEditJourneyBtnClicked(journeyData: JourneyData) {
-        // Navigate to an Edit Journey screen.
+
         val action = JourneysFragmentDirections.actionJourneysFragmentToEditJourneyFragment(journeyData.journeyId)
         view?.findNavController()?.navigate(action)
     }

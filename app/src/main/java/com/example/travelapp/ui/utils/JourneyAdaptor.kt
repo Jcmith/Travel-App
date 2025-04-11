@@ -7,7 +7,7 @@ import com.example.travelapp.databinding.JourneyDataHolderBinding
 
 class JourneyAdaptor(private val list: MutableList<JourneyData>) : RecyclerView.Adapter<JourneyAdaptor.JourneyViewHolder>() {
 
-    // Define the interface for callback actions:
+
     interface JourneyAdaptorInteraction {
         fun onDeleteJourneyBtnClicked(journeyData: JourneyData)
         fun onEditJourneyBtnClicked(journeyData: JourneyData)
@@ -24,11 +24,11 @@ class JourneyAdaptor(private val list: MutableList<JourneyData>) : RecyclerView.
         fun bind(journey: JourneyData) {
             binding.journeyData.text = journey.journeyTitle
 
-            // Attach click listener to the container ("journeyDataBox") in your layout.
+
             binding.journeyDataBox.setOnClickListener {
                 listener?.onItemClick(journey)
             }
-            // Also handle edit and delete actions.
+
             binding.editJourney.setOnClickListener {
                 listener?.onEditJourneyBtnClicked(journey)
             }

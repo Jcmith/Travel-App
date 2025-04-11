@@ -14,10 +14,10 @@ object FirebaseUtils {
         FirebaseDatabase.getInstance(DATABASE_URL)
     }
 
-    // Lazy-load the Firebase Storage instance
+
     private val storage = FirebaseStorage.getInstance()
 
-    // Realtime Database references
+
 
     fun getWardrobeReference(): DatabaseReference {
         return database.reference.child("wardrobe")

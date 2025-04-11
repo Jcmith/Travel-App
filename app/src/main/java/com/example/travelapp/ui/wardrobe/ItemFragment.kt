@@ -79,7 +79,6 @@ class ItemFragment : Fragment(), CreateItemFragment.DialogNextBtnClickListener,
             navController = view.findNavController()
             auth = FirebaseAuth.getInstance()
 
-
             binding.itemRecyclerView.setHasFixedSize(true)
             binding.itemRecyclerView.layoutManager = LinearLayoutManager(context)
             mList = mutableListOf()
