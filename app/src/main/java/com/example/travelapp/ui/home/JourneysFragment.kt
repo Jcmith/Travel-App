@@ -6,6 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import android.widget.Toast.LENGTH_LONG
+import android.widget.Toast.LENGTH_SHORT
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
@@ -15,6 +17,8 @@ import com.example.travelapp.databinding.FragmentJourneysBinding
 import com.example.travelapp.ui.utils.FirebaseUtils
 import com.example.travelapp.ui.utils.JourneyData
 import com.example.travelapp.ui.utils.JourneyAdaptor
+import com.google.android.gms.tasks.Tasks
+import com.google.firebase.storage.StorageReference
 
 class JourneysFragment : Fragment(), JourneyAdaptor.JourneyAdaptorInteraction {
 
@@ -76,14 +80,51 @@ class JourneysFragment : Fragment(), JourneyAdaptor.JourneyAdaptorInteraction {
     }
 
     override fun onDeleteJourneyBtnClicked(journeyData: JourneyData) {
-        FirebaseUtils.getJourneyReference().child(journeyData.journeyId).removeValue().addOnCompleteListener {
-            if (it.isSuccessful) {
-                Toast.makeText(context, "Journey deleted", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(context, "Delete failed: ${it.exception?.message}", Toast.LENGTH_SHORT).show()
+        val journeyId     = journeyData.journeyId
+        val ticketsFolder = FirebaseUtils.getJourneyTicketFolderReference(journeyId)
+        val photosFolder  = FirebaseUtils.getJourneyPhotoFolderReference(journeyId)
+
+        // Helper to delete all files in a folder
+        fun deleteAllFilesInFolder(folderRef: StorageReference, onComplete: () -> Unit) {
+            folderRef.listAll()
+                .addOnSuccessListener { listResult ->
+                    val deletionTasks = listResult.items.map { it.delete() }
+                    Tasks.whenAll(deletionTasks)
+                        .addOnSuccessListener { onComplete() }
+                        .addOnFailureListener { e ->
+                            Toast.makeText(context,
+                                "Error deleting files: ${e.message}",
+                                Toast.LENGTH_LONG).show()
+                        }
+                }
+                .addOnFailureListener { e ->
+                    Toast.makeText(context,
+                        "Error listing files: ${e.message}",
+                        Toast.LENGTH_LONG).show()
+                }
+        }
+
+        // Delete tickets → then photos → then DB entry
+        deleteAllFilesInFolder(ticketsFolder) {
+            deleteAllFilesInFolder(photosFolder) {
+                FirebaseUtils.getJourneyReference()
+                    .child(journeyId)
+                    .removeValue()
+                    .addOnCompleteListener { task ->
+                        if (task.isSuccessful) {
+                            Toast.makeText(context,
+                                "Journey deleted successfully.",
+                                Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(context,
+                                "Failed to delete journey: ${task.exception?.message}",
+                                Toast.LENGTH_LONG).show()
+                        }
+                    }
             }
         }
     }
+
 
     override fun onEditJourneyBtnClicked(journeyData: JourneyData) {
 

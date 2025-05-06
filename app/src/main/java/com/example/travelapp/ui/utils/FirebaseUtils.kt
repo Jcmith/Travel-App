@@ -24,7 +24,7 @@ object FirebaseUtils {
     }
 
     fun getItemReference(wardrobeId: String): DatabaseReference {
-        return database.reference.child("item").child(wardrobeId)
+        return database.reference.child("wardrobe").child(wardrobeId).child("items")
     }
 
     fun getJourneyReference(): DatabaseReference {
@@ -49,6 +49,11 @@ object FirebaseUtils {
     fun getJourneyPhotoStorageReference(journeyId: String, fileName: String): StorageReference {
         return storage.reference.child("journeyPhotos").child(journeyId).child(fileName)
     }
+    fun getJourneyTicketFolderReference(journeyId: String): StorageReference =
+        storage.reference.child("journeyTickets").child(journeyId)
+
+    fun getJourneyPhotoFolderReference(journeyId: String): StorageReference =
+        storage.reference.child("journeyPhotos").child(journeyId)
 
 }
 

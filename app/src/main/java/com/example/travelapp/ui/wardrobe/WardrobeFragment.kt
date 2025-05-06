@@ -21,6 +21,7 @@ import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ValueEventListener
 import androidx.navigation.findNavController
 import com.example.travelapp.R
+import com.example.travelapp.ui.utils.Wardrobe
 
 class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickListener,
     WardrobeAdaptor.WardrobeAdaptorInteraction {
@@ -77,44 +78,39 @@ class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickLi
 
     private fun getDataFromFirebase() {
         binding.progressBar.visibility = View.VISIBLE
-
-        databaseReference.addValueEventListener(object : ValueEventListener {
+        databaseReference.addValueEventListener(object: ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 mList.clear()
-                for (taskSnapshot in snapshot.children) {
-                    val wardrobeData = taskSnapshot.key?.let {
-                        WardrobeData(it, taskSnapshot.value.toString())
-                    }
-
-                    if (wardrobeData != null) {
-                        mList.add(wardrobeData)
-                    }
+                for (wardrobeSnap in snapshot.children) {
+                    val id   = wardrobeSnap.key ?: continue
+                    val wObj = wardrobeSnap.getValue(Wardrobe::class.java)
+                    val name = wObj?.name ?: ""
+                    mList.add(WardrobeData(id, name))
                 }
                 adaptor.notifyDataSetChanged()
-
                 binding.progressBar.visibility = View.GONE
             }
-
-            override fun onCancelled(error: DatabaseError) {
-                Toast.makeText(context, error.message, Toast.LENGTH_SHORT).show()
+            override fun onCancelled(err: DatabaseError) {
+                Toast.makeText(context, err.message, Toast.LENGTH_SHORT).show()
             }
-
         })
     }
 
+
     override fun onSaveWardrobe(wardrobe: String, wardrobeIn: TextInputEditText) {
-
-        databaseReference.push().setValue(wardrobe).addOnCompleteListener {
-            if (it.isSuccessful) {
-                Toast.makeText(context, "Wardrobe Saved Successfully.", Toast.LENGTH_SHORT).show()
-                wardrobeIn.text = null
-            } else {
-                Toast.makeText(context, it.exception?.message, Toast.LENGTH_SHORT).show()
+        val ref = databaseReference.push()
+        ref.setValue(Wardrobe(wardrobe))
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Toast.makeText(context, "Wardrobe Saved Successfully.", Toast.LENGTH_SHORT).show()
+                    wardrobeIn.text = null
+                } else {
+                    Toast.makeText(context, task.exception?.message, Toast.LENGTH_SHORT).show()
+                }
+                popUpFragment?.dismiss()
             }
-
-            popUpFragment!!.dismiss()
-        }
     }
+
 
     override fun onDeleteWardrobeBtnClicked(wardrobeData: WardrobeData) {
         databaseReference.child(wardrobeData.wardrobeId).removeValue().addOnCompleteListener {
@@ -135,21 +131,22 @@ class WardrobeFragment : Fragment(), CreateWardrobeFragment.DialogNextBtnClickLi
         popUpFragment!!.show(childFragmentManager, CreateWardrobeFragment.TAG)
     }
 
-    override fun onUpdateWardrobe(wardrobeData: WardrobeData, wardrobeIn: TextInputEditText) {
-        val map = HashMap<String, Any>()
-        map[wardrobeData.wardrobeId] = wardrobeData.wardrobe
-        databaseReference.updateChildren(map).addOnCompleteListener {
-            if (it.isSuccessful) {
-                Toast.makeText(context, "Successfully Updated Wardrobe.", Toast.LENGTH_SHORT).show()
-
-            } else {
-                Toast.makeText(context, it.exception?.message, Toast.LENGTH_SHORT).show()
+    override fun onUpdateWardrobe(data: WardrobeData, wardrobeIn: TextInputEditText) {
+        databaseReference
+            .child(data.wardrobeId)
+            .child("name")
+            .setValue(wardrobeIn.text.toString())
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Toast.makeText(context, "Wardrobe Updated.", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, task.exception?.message, Toast.LENGTH_SHORT).show()
+                }
+                wardrobeIn.text = null
+                popUpFragment?.dismiss()
             }
-
-            wardrobeIn.text = null
-            popUpFragment!!.dismiss()
-        }
     }
+
 
     override fun onWardrobeClicked(wardrobeData: WardrobeData) {
         val action = WardrobeFragmentDirections.actionWardrobeFragmentToItemFragment(wardrobeData.wardrobeId, wardrobeData.wardrobe)
